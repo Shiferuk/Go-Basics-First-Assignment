@@ -87,6 +87,11 @@ func (l *Library) RunMenu() {
 			scanner.Scan()
 			id := strings.TrimSpace(scanner.Text())
 
+			if _, exists := l.books[id]; exists {
+				fmt.Println("Error: book with ID", id, "already exists")
+				continue
+			}
+
 			fmt.Print("Title: ")
 			scanner.Scan()
 			title := strings.TrimSpace(scanner.Text())
