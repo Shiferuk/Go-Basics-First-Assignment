@@ -1,17 +1,21 @@
 package main
 
 import (
-	"assignment/library"
-	"assignment/shapes"
 	"bufio"
 	"fmt"
 	"os"
 	"strings"
+
+	"assignment/bank"
+	"assignment/company"
+	"assignment/library"
+	"assignment/shapes"
 )
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	account := bank.NewBankAccount("KZ001", "Nurdaulet")
 
 	for {
 		fmt.Println("\n=== Main menu ===")
@@ -26,17 +30,11 @@ func main() {
 		case "1":
 			lib.RunMenu(scanner)
 		case "2":
-			list := []shapes.Shape{
-				shapes.Rectangle{Width: 3, Height: 4},
-				shapes.Circle{Radius: 1},
-				shapes.Square{Side: 2},
-				shapes.Triangle{SideA: 3, SideB: 4, SideC: 5},
-			}
-			for _, s := range list {
-				fmt.Printf("%T: area %.2f, perimeter %.2f\n", s, s.Area(), s.Perimeter())
-			}
-		case "3", "4":
-			fmt.Println("Not implemented yet.")
+			shapes.Run()
+		case "3":
+			company.Run()
+		case "4":
+			account.RunMenu(scanner)
 		case "0":
 			fmt.Println("Goodbye!")
 			return
