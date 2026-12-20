@@ -3,7 +3,6 @@ package library
 import (
 	"bufio"
 	"fmt"
-	"os"
 	"strings"
 )
 
@@ -68,9 +67,7 @@ func (l *Library) ListAvailableBooks() []Book {
 	return available
 }
 
-func (l *Library) RunMenu() {
-	scanner := bufio.NewScanner(os.Stdin)
-
+func (l *Library) RunMenu(scanner *bufio.Scanner) {
 	for {
 		fmt.Println("\n=== Library ===")
 		fmt.Println("1. Add book  2. Borrow  3. Return  4. List available  0. Back")
@@ -83,28 +80,19 @@ func (l *Library) RunMenu() {
 
 		switch choice {
 		case "1":
-			fmt.Print("ID: ")
-			scanner.Scan()
-			id := strings.TrimSpace(scanner.Text())
-
-			if _, exists := l.books[id]; exists {
-				fmt.Println("Error: book with ID", id, "already exists")
+			id := readLine(scanner, "ID: ")
+			if id == "" {
+				fmt.Println("Error: ID must not be empty")
 				continue
 			}
+			if _, exists := l.books[id]; exists {
+				fmt.Printf("Error: book with ID %s already exists\n", id)
+				continue
+			}
+			title := readLine(scanner, "Title: ")
+			author := readLine(scanner, "Author: ")
 
-			fmt.Print("Title: ")
-			scanner.Scan()
-			title := strings.TrimSpace(scanner.Text())
-
-			fmt.Print("Author: ")
-			scanner.Scan()
-			author := strings.TrimSpace(scanner.Text())
-
-			err := l.AddBook(Book{
-				ID:     id,
-				Title:  title,
-				Author: author,
-			})
+			err := l.AddBook(Book{ID: id, Title: title, Author: author})
 			if err != nil {
 				fmt.Println("Error:", err)
 			} else {
@@ -112,10 +100,7 @@ func (l *Library) RunMenu() {
 			}
 
 		case "2":
-			fmt.Print("ID: ")
-			scanner.Scan()
-			id := strings.TrimSpace(scanner.Text())
-
+			id := readLine(scanner, "ID: ")
 			if err := l.BorrowBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
@@ -123,10 +108,7 @@ func (l *Library) RunMenu() {
 			}
 
 		case "3":
-			fmt.Print("ID: ")
-			scanner.Scan()
-			id := strings.TrimSpace(scanner.Text())
-
+			id := readLine(scanner, "ID: ")
 			if err := l.ReturnBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
@@ -150,4 +132,12 @@ func (l *Library) RunMenu() {
 			fmt.Println("Invalid option.")
 		}
 	}
+}
+
+func readLine(scanner *bufio.Scanner, prompt string) string {
+	fmt.Print(prompt)
+	if !scanner.Scan() {
+		return ""
+	}
+	return strings.TrimSpace(scanner.Text())
 }
