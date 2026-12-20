@@ -1,7 +1,5 @@
 # Assignment 1 – Go Basics
 
-**Course:** Advanced Programming 1 (AITU), Attestation 1
-**Author:** Nurdaulet ([@Shiferuk](https://github.com/Shiferuk))
 **Topics:** packages, structs, methods, interfaces, maps, slices and loops
 
 ## About
