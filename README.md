@@ -62,5 +62,5 @@ Type the number of an exercise and press Enter. `0` in a sub-menu returns to the
 - [x] Exercise 1 – Library: `Book`, `Library`, `AddBook`, `BorrowBook`, `ReturnBook`, `ListAvailableBooks`, menu
 - [x] Exercise 2 – Shapes: `Shape` interface, `Rectangle`, `Circle`, `Square`, `Triangle`
 - [x] Top-level menu in `main.go` (one shared `bufio.Scanner` for all menus)
-- [ ] Exercise 3 – Company
+- [x] Exercise 3 – Company: `Employee` interface, `FullTimeEmployee`, `PartTimeEmployee`, `Company`, `AddEmployee`, `ListEmployees`
 - [ ] Exercise 4 – Bank
